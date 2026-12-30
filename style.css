@@ -3,6 +3,7 @@ body {
     background: green;
 }
 
+/* This handles the file list on the left of the website by default. */
 .sidebar {
     float: left;
     width: 200px;
@@ -10,6 +11,7 @@ body {
     border-right: 1px solid black;
 }
 
+/* This holds the document contents on the right side by default. */
 .content {
     margin-left: 220px;
     padding: 10px;
