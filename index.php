@@ -61,25 +61,7 @@ $sidebarHtml = generateNav('docs');
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>supersite</title>
-<style>
-body {
-    margin: 0;
-    background: green;
-}
-
-.sidebar {
-    float: left;
-    width: 200px;
-    padding: 10px;
-    border-right: 1px solid black;
-}
-
-.content {
-    margin-left: 220px;
-    padding: 10px;
-}
-</style>
-    <!-- link rel="stylesheet" href="../styles.css" -->
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 

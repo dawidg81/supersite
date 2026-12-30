@@ -1,0 +1,16 @@
+body {
+    margin: 0;
+    background: green;
+}
+
+.sidebar {
+    float: left;
+    width: 200px;
+    padding: 10px;
+    border-right: 1px solid black;
+}
+
+.content {
+    margin-left: 220px;
+    padding: 10px;
+}
