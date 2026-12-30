@@ -2,10 +2,8 @@
 require 'Parsedown.php';
 $Parsedown = new Parsedown();
 
-// --- 1. HANDLE THE REQUESTED PAGE ---
 $page = isset($_GET['page']) ? $_GET['page'] : 'index';
 
-// SECURITY: Prevent "Path Traversal" (e.g., someone typing ?page=../../etc/passwd)
 $page = str_replace(['../', '..\\'], '', $page); 
 
 $file = 'docs/' . $page . '.md';
@@ -18,30 +16,24 @@ if (file_exists($file)) {
     $html = "<h1>404 - Page Not Found</h1><p>The file <code>$file</code> does not exist.</p>";
 }
 
-// --- 2. GENERATE THE SITEMAP NAVIGATION ---
 function generateNav($dir) {
     $nav = "<ul>";
     $files = scandir($dir);
     
     foreach ($files as $file) {
-        // Skip hidden system files
         if ($file === '.' || $file === '..') continue;
         
         $path = $dir . '/' . $file;
         
         if (is_dir($path)) {
-            // If it's a folder, create a bold heading and scan inside it (Recursion)
             $folderName = ucwords(str_replace(['-', '_'], ' ', $file));
             $nav .= "<li class='folder'><strong>$folderName</strong>";
             $nav .= generateNav($path); 
             $nav .= "</li>";
         } elseif (pathinfo($path, PATHINFO_EXTENSION) === 'md') {
-            // If it's a Markdown file, create a clickable link
-            // Remove 'docs/' from the start and '.md' from the end for the URL
             $relativePath = substr($path, strlen('docs/'));
             $pageParam = substr($relativePath, 0, -3); 
             
-            // Format the filename to look nice (e.g., "my_tutorial" -> "My Tutorial")
             $title = ucwords(str_replace(['-', '_'], ' ', basename($file, '.md')));
             
             $nav .= "<li><a href='?page=$pageParam'>$title</a></li>";
@@ -51,7 +43,6 @@ function generateNav($dir) {
     return $nav;
 }
 
-// Build the sidebar HTML by scanning the 'docs' folder
 $sidebarHtml = generateNav('docs');
 ?>
 
